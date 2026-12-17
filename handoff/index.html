@@ -37,7 +37,7 @@
     This page stands in for a CAD tool that already has two revisions of a part. Its button opens
     <a href="https://draftwright.io/diff">Draftwright's STEP diff</a> and hands it the two files.
     They go from this page to that one inside the browser: nothing is uploaded, and the comparison runs there,
-    in 3D, each change linked to its faces.
+    in 3D, the "What changed" lines linked to their faces.
   </p>
 
   <div class="cards">
@@ -59,7 +59,7 @@
   <p class="note" id="status">The button opens a new window: allow pop-ups for this page if your browser asks.</p>
 
   <h2>The code behind the button</h2>
-  <p>All of it, from <a href="https://github.com/pzfreo/specify-core-rust/blob/main/step-diff/HANDOFF.md">step-diff/HANDOFF.md</a>.
+  <p>All of it, from <a href="https://github.com/pzfreo/specify-pmi/blob/main/step-diff/HANDOFF.md">step-diff/HANDOFF.md</a>.
     Each file is a Blob, File, ArrayBuffer or Uint8Array of a STEP file, or a gzipped one.</p>
 <pre><code>function compareInDraftwright(before, after) {
   // before, after: { name: 'bracket.step', data: Blob | File | ArrayBuffer | Uint8Array }
@@ -73,12 +73,12 @@
 }</code></pre>
 
   <h2>From a command line or a snapshot tool</h2>
-  <p>The same comparison without a browser: <code>specify-core diff</code>, from the
-    <a href="https://github.com/pzfreo/specify-core-rust/releases/latest">release binaries</a> (Linux, macOS, Windows).
+  <p>The same comparison without a browser: <code>specify-pmi diff</code>, from the
+    <a href="https://github.com/pzfreo/specify-pmi/releases/latest">release binaries</a> (Linux, macOS, Windows).
     It writes a report in plain words, a picture with the changes coloured, and the same as JSON.</p>
-<pre><code>specify-core diff before.step after.step --title part.step -o out
+<pre><code>specify-pmi diff before.step after.step --title part.step -o out
 #  out/report.md    what changed, in engineering terms
-#  out/model.png    the new part, changed faces orange, removed in red
+#  out/model.png    the new part: changed faces orange, gone or moved from in red
 #  out/report.json  the same, structured</code></pre>
 <pre><code>**What changed**                                  (cast bearing unit, out/report.md)
 
