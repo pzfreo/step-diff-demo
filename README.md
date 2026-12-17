@@ -13,7 +13,8 @@ which were made with specify-pmi 0.5.0 from the same files.
 
 **See it:** [pull request #2](https://github.com/pzfreo/step-diff-demo/pull/2) makes the flange 2 mm
 thicker and the bolt holes 1 mm smaller, and [pull request #8](https://github.com/pzfreo/step-diff-demo/pull/8)
-changes only a spindle's AP242 PMI: a tighter position tolerance, a perpendicularity, a reworded note.
+changes only a spindle's AP242 PMI: one position tolerance is tighter, another gives way to two
+location dimensions, a perpendicularity is added, and the edge break goes from 0.2 to 0.5 max.
 This is the action's comment for #2's files. In the comment, the picture and the "Turn the part round
 in 3D" link open the part in the browser:
 
@@ -76,8 +77,8 @@ The same page shows `specify-pmi diff` run from a command line, as a snapshot to
 2. **Commit your parts as STEP files**, wherever you keep them. Each pull request that changes one
    gets the comment, and later pushes update the same comment.
 
-3. **State the requirements in the STEP file (optional).** Material, tolerances, threads, datums and
-   notes are read from each file's PMI, whoever wrote it. To add them with Specify, use the editor at
+3. **State the requirements in the STEP file (optional).** Tolerances, threads, datums and notes are
+   read from each file's PMI, whoever wrote it. A change of material alone is not reported. To add them with Specify, use the editor at
    [draftwright.io](https://draftwright.io) and export the STEP, or `specify-pmi write`.
 
    Without PMI, the comment still shows what changed, the picture and the measures. No answers file
