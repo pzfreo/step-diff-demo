@@ -1,21 +1,23 @@
 # STEP diff demo
 
 When a pull request changes a part's STEP file, it gets a comment that says what changed in the part,
-shows a picture of the change, and carries the part's [Specify](https://github.com/pzfreo/specify-core)
-manufacturing answers to the new revision. This repository shows it working, and is a template for
-setting it up on your own parts.
+shows a picture of the change, and lists what changed in the requirements the two files state. The
+comparison is [Specify](https://github.com/pzfreo/specify-pmi)'s. This repository has parts and pull
+requests to see it on, and the steps to set it up on your own parts.
 
 Comments here come from the **Draftwright GitHub App**, which compares the files on Draftwright's
 server and posts as `draftwright[bot]`. The app isn't open for anyone to install yet; until it is,
-the step-diff GitHub Action below posts the same comment from your own repository's CI.
+the step-diff GitHub Action below posts the comment from your own repository's CI. The app runs an older
+version of Specify, so the comments on the pull requests here differ from the pictures on this page,
+which were made with specify-pmi 0.5.0 from the same files.
 
 **See it:** [pull request #2](https://github.com/pzfreo/step-diff-demo/pull/2) makes the flange 2 mm
 thicker and the bolt holes 1 mm smaller, and [pull request #8](https://github.com/pzfreo/step-diff-demo/pull/8)
 changes only a spindle's AP242 PMI: a tighter position tolerance, a perpendicularity, a reworded note.
-This is the comment posted on #2; its
-picture and its "Turn the part round in 3D" link open the part in the browser:
+This is the action's comment for #2's files. In the comment, the picture and the "Turn the part round
+in 3D" link open the part in the browser:
 
-![The STEP diff comment on pull request #2](docs/comment.png)
+![The STEP diff comment for pull request #2's files](docs/comment.png)
 
 The comment shows:
 
@@ -24,9 +26,10 @@ The comment shows:
 - **the measures:** volume, area and bounding box, before and after;
 - **what changed:** each feature, named and placed so it can be found on the part, then what
   happened to it: "depth 11 → 13; diameter 10 → 9";
-- **answers to check:** the M8 clearance and the position tolerance are on the holes that changed,
-  so they're flagged;
-- **the carried answers:** in a fold, ready to commit for the new revision.
+- **other faces:** those that changed and that no feature above explains.
+
+When the files state requirements as PMI, as #8's do, it also lists the ones added, removed and
+changed, and the ones to check because the part changed under them.
 
 ### An assembly
 
@@ -36,14 +39,14 @@ hole goes from Ø2.2 to Ø2.4. Its comment lists the parts that changed, gives e
 changed", and pictures the whole assembly with the changed parts in orange. Its links open the
 assembly in 3D, or one part of it.
 
-![The STEP diff comment on pull request #5](docs/assembly-comment.png)
+![The STEP diff comment for pull request #5's files](docs/assembly-comment.png)
 
 ### From your own tool
 
 **Try it:** [the hand-off demo](https://pzfreo.github.io/step-diff-demo/handoff/) stands in for a CAD
 tool's viewer. Its button opens Draftwright's STEP diff and hands it two revisions, in the browser,
-with the few lines of [step-diff/HANDOFF.md](https://github.com/pzfreo/specify-core/blob/main/step-diff/HANDOFF.md).
-The same page shows `specify-core diff` run from a command line, as a snapshot tool would.
+with the few lines of [step-diff/HANDOFF.md](https://github.com/pzfreo/specify-pmi/blob/main/step-diff/HANDOFF.md).
+The same page shows `specify-pmi diff` run from a command line, as a snapshot tool would.
 
 ## Do the same in your repository
 
@@ -52,12 +55,12 @@ The same page shows `specify-core diff` run from a command line, as a snapshot t
 
    ```yaml
    # On each pull request that changes a STEP file, comment with what changed in the part, its
-   # picture and the Specify answers carried to the new revision.
-   # https://github.com/pzfreo/specify-core/tree/main/step-diff
+   # picture and the requirements added, removed and changed.
+   # https://github.com/pzfreo/specify-pmi/tree/main/step-diff
    name: STEP diff
    on:
      pull_request:
-       paths: ['**.step', '**.stp', '**.STEP', '**.STP', '**.answers.json']
+       paths: ['**.step', '**.stp', '**.STEP', '**.STP']
    permissions:
      contents: write       # the pictures, on the step-diff-images branch
      pull-requests: write  # the comment
@@ -65,7 +68,7 @@ The same page shows `specify-core diff` run from a command line, as a snapshot t
      diff:
        runs-on: ubuntu-latest
        steps:
-         - uses: pzfreo/specify-core/step-diff@main
+         - uses: pzfreo/specify-pmi/step-diff@main
    ```
 
    There's nothing to install and no secret to set; the job's own token is enough.
@@ -73,25 +76,22 @@ The same page shows `specify-core diff` run from a command line, as a snapshot t
 2. **Commit your parts as STEP files**, wherever you keep them. Each pull request that changes one
    gets the comment, and later pushes update the same comment.
 
-3. **Add answers, if you want them carried (optional).** The answers are the decisions about the
-   part: material, tolerances, what each hole is for, datums. Either:
-   - **Export the STEP with Specify.** Use the Specify editor at [draftwright.io](https://draftwright.io),
-     or `specify-core write`. The answers are stored in the STEP file and carried with no extra
-     file.
-   - **Keep an answers file beside the part.** For `bracket.step`, that's `bracket.answers.json`, as
-     [`cast_bearing_unit.answers.json`](cast_bearing_unit.answers.json) is here.
+3. **State the requirements in the STEP file (optional).** Material, tolerances, threads, datums and
+   notes are read from each file's PMI, whoever wrote it. To add them with Specify, use the editor at
+   [draftwright.io](https://draftwright.io) and export the STEP, or `specify-pmi write`.
 
-   Without answers, the comment still shows what changed, the picture and the measures.
+   Without PMI, the comment still shows what changed, the picture and the measures. No answers file
+   is read.
 
-That's all. The action's [guide](https://github.com/pzfreo/specify-core/blob/main/step-diff/README.md)
+That's all. The action's [guide](https://github.com/pzfreo/specify-pmi/blob/main/step-diff/README.md)
 covers its options, what it compares, where the pictures go and its limits, forks among them.
-Assemblies are compared part by part, the parts paired by name. [How `diff` works](https://github.com/pzfreo/specify-core/blob/main/docs/diff.md)
+Assemblies are compared part by part, the parts paired by name. [How `diff` works](https://github.com/pzfreo/specify-pmi/blob/main/docs/diff.md)
 explains how the two revisions are matched and what each part of the comment means.
 
 ## Try it here
 
 A pull request from a fork gets a read-only token, so the workflow can't comment on it. To try it
-yourself, use this repository as a template (or fork it), add the workflow above, turn on Actions
+yourself, fork this repository, add the workflow above, turn on Actions
 in your copy, and open a pull request within your copy:
 
 1. Change a dimension in `cast_bearing_unit.py`, for example the flange thickness `A1`.
@@ -105,7 +105,7 @@ in your copy, and open a pull request within your copy:
 |---|---|
 | `cast_bearing_unit.py` | the build123d model; run it to write the STEP file |
 | `cast_bearing_unit.step` | the part |
-| `cast_bearing_unit.answers.json` | its Specify answers: material, tolerances, what each hole is for, datum A |
+| `cast_bearing_unit.answers.json` | Specify answers from an older version; the action and `specify-pmi` do not read it when comparing |
 | `gramil/` | gramil's model, a purfling cutter in twelve parts (pzfreo/gramil) |
 | `gramil_assembly.py` | builds `gramil_assembly.step` from it |
 | `gramil_assembly.step` | the assembly |
