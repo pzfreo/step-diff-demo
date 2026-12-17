@@ -78,7 +78,7 @@ The same page shows `specify-pmi diff` run from a command line, as a snapshot to
    gets the comment, and later pushes update the same comment.
 
 3. **State the requirements in the STEP file (optional).** Tolerances, threads, datums and notes are
-   read from each file's PMI, whoever wrote it. A change of material alone is not reported. To add them with Specify, use the editor at
+   read from each file's PMI, whoever wrote it. A change of material is not reported. To add them with Specify, use the editor at
    [draftwright.io](https://draftwright.io) and export the STEP, or `specify-pmi write`.
 
    Without PMI, the comment still shows what changed, the picture and the measures. No answers file
